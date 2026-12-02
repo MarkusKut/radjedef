@@ -1,0 +1,57 @@
+---
+title: "Statues"
+format:
+  html:
+    toc: false
+    css: home.css
+    page-layout: full
+format-links: false
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: false
+---
+
+```{r}
+#| label: statues-data
+#| include: false
+source("R/setup.R")
+
+statue_ids <- unique(trimws(as.character(statues$statue_id)))
+statue_ids <- statue_ids[!is.na(statue_ids) & nzchar(statue_ids)]
+statue_ids <- stringr::str_sort(statue_ids, numeric = TRUE)
+
+statue_pages <- file.path(
+  "catalogue",
+  paste0(gsub(" ", "-", statue_ids, fixed = TRUE), ".qmd")
+)
+page_available <- file.exists(statue_pages)
+```
+
+:::: {.rd-home}
+
+This section provides access to the individual statue reconstructions and their associated fragments. Select a statue to open its catalogue page.
+
+::: {.rd-statue-links}
+```{r}
+#| label: statues-navigation
+#| results: asis
+if (any(page_available)) {
+  cat(
+    paste(
+      sprintf("[%s](%s)",
+              statue_ids[page_available],
+              statue_pages[page_available]),
+      collapse = " "
+    ),
+    "\n\n",
+    sep = ""
+  )
+} else {
+  cat("Individual catalogue pages have not yet been generated.\n\n")
+}
+```
+:::
+
+::::

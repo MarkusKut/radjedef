@@ -1,0 +1,170 @@
+/* Radjedef landing page. All rules are scoped to this page's .rd-home wrapper. */
+.rd-home {
+  font-family: "Noto Sans", sans-serif;
+  color: #262626;
+  --rd-ink: #262626;
+  --rd-muted: #666666;
+  --rd-accent: #405d62;
+  --rd-paper: #f6f6f6;
+  --rd-line: #dedede;
+  max-width: 1140px;
+  margin: 1.4rem auto 3rem;
+  padding: 0 clamp(.1rem, 2vw, 1.4rem);
+  line-height: 1.65;
+}
+.rd-home .rd-hero {
+  background: #ffffff;
+  color: #262626;
+  border: 1px solid var(--rd-line);
+  border-top: 3px solid var(--rd-accent);
+  border-radius: 4px;
+  padding: clamp(1.7rem, 5vw, 4.2rem);
+  position: relative;
+}
+.rd-home .rd-eyebrow, .rd-home .rd-card-kicker {
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.5;
+}
+.rd-home .rd-eyebrow { color: #666666; }
+.rd-home .rd-hero-title {
+  color: #262626;
+  font-family: inherit;
+  font-size: clamp(2.5rem, 5.6vw, 4.65rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+  border: 0;
+  margin: .85rem 0 .6rem;
+  padding: 0;
+}
+.rd-home .rd-hero-subtitle {
+  color: #555555;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  margin-bottom: 1.4rem;
+}
+.rd-home .rd-hero-copy {
+  max-width: 740px;
+  font-size: 1.05rem;
+  color: #444444;
+  margin-bottom: 1.6rem;
+}
+.rd-home .rd-hero p { margin-bottom: .85rem; }
+.rd-home a.rd-button {
+  display: inline-block;
+  font-weight: 650;
+  font-size: .92rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: .65rem 1.05rem;
+  text-decoration: none;
+  margin: .25rem .45rem .25rem 0;
+  transition: background-color .15s ease;
+}
+.rd-home a.rd-button-primary { background: #405d62; color: #ffffff; }
+.rd-home a.rd-button-primary:hover { background: #314b50; }
+.rd-home a.rd-button-secondary { border-color: #bcbcbc; color: #262626; }
+.rd-home a.rd-button-secondary:hover { background: #f2f2f2; }
+.rd-home a:focus-visible { outline: 3px solid #405d62; outline-offset: 4px; }
+.rd-home .rd-metrics, .rd-home .rd-card-grid, .rd-home .rd-context-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rd-home .rd-metrics { margin: 1.1rem 0 .5rem; }
+.rd-home .rd-metric {
+  border: 1px solid var(--rd-line);
+  background: var(--rd-paper);
+  border-radius: 3px;
+  padding: 1.15rem 1.35rem;
+  color: var(--rd-muted);
+  font-size: .9rem;
+}
+.rd-home .rd-metric p { margin: 0; }
+.rd-home .rd-metric-number {
+  display: block;
+  color: var(--rd-ink);
+  font-family: inherit;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.15;
+  margin-bottom: .3rem;
+}
+.rd-home .rd-metric-note { font-size: .79rem; opacity: .83; max-width: 920px; }
+.rd-home h2 {
+  font-family: inherit;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+  margin-top: 2.5rem;
+  padding-bottom: .5rem;
+}
+.rd-home .rd-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rd-line);
+  background: #ffffff;
+  color: var(--rd-ink);
+  border-radius: 3px;
+  padding: 1.35rem;
+  min-width: 0;
+}
+.rd-home .rd-card-kicker { color: #666666; }
+.rd-home .rd-card h3 {
+  color: var(--rd-ink);
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: .25rem 0 .8rem;
+  padding: 0;
+  border: 0;
+}
+.rd-home .rd-card p { font-size: .95rem; }
+.rd-home a.rd-card-link {
+  color: var(--rd-accent);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.rd-home .rd-card > p:last-child { margin-top: auto; margin-bottom: 0; padding-top: .55rem; }
+.rd-home .rd-statue-links p {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: .55rem;
+  margin-bottom: 0;
+}
+.rd-home .rd-statue-links a {
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--rd-line);
+  color: var(--rd-ink);
+  text-decoration: none;
+  text-align: center;
+  border-radius: 3px;
+  font-size: .89rem;
+  font-weight: 600;
+  padding: .55rem .35rem;
+}
+.rd-home .rd-statue-links a:hover { background: #f6f6f6; border-color: var(--rd-accent); color: var(--rd-accent); }
+.rd-home .rd-context-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.rd-home .rd-context { min-width: 0; }
+.rd-home .rd-context p { font-size: .95rem; }
+.rd-home .rd-context a.rd-card-link { color: inherit; }
+.rd-home .rd-footer-note {
+  border-top: 1px solid var(--rd-line);
+  margin-top: 2.6rem;
+  padding-top: 1.1rem;
+  font-size: .82rem;
+  opacity: .85;
+}
+@media (max-width: 760px) {
+  .rd-home .rd-card-grid, .rd-home .rd-context-grid { grid-template-columns: 1fr; gap: .85rem; }
+  .rd-home .rd-metrics { grid-template-columns: 1fr; gap: .5rem; }
+  .rd-home .rd-metric { padding: .8rem 1rem; }
+  .rd-home .rd-context h2 { margin-top: 1.5rem; }
+  .rd-home .rd-statue-links p { grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-home a.rd-button { transition: none; }
+}

@@ -3,6 +3,10 @@ title: "Data"
 execute:
   echo: false
   warning: false
+  
+format: 
+  html:
+    toc: false
 ---
 
 ```{r}
@@ -48,9 +52,11 @@ datatable(fragments %>%
               "Scanned (date)",
               "Box name and no."
       ),
+      width = "100%",
   options = list(
     pageLength = 20,
-    autoWidth = TRUE
+    autoWidth = TRUE,
+    scrollX = TRUE
   ))
 ```
 

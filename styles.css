@@ -1,1 +1,13 @@
-/* css styles */
+```{css, echo=FALSE}
+/* Expand the R Markdown page container when there is no TOC */
+.main-container {
+  max-width: 95% !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Force the DT table and wrapper to span the full container */
+.dataTables_wrapper, table.dataTable {
+  width: 100% !important;
+}
+```

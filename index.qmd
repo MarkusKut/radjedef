@@ -1,13 +1,174 @@
 ---
-title: "Radjedef Database"
+title: "Radjedef | Digital research catalogue"
+lang: en
+format:
+  html:
+    toc: false
+    page-layout: full
+    title-block-style: none
+    css: home.css
+sidebar: false
+format-links: false
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: false
+  cache: false
 ---
 
+```{r}
+#| label: home-data
+#| include: false
+
+# Shared project setup; execution directory is the project root.
+source("R/setup.R")
+
+# Count records, not an inferred number of original physical statues.
+statue_ids <- unique(trimws(as.character(statues$statue_id)))
+statue_ids <- statue_ids[!is.na(statue_ids) & nzchar(statue_ids)]
+statue_ids <- stringr::str_sort(statue_ids, numeric = TRUE)
+statue_pages <- file.path("catalogue", paste0(gsub(" ", "-", statue_ids, fixed = TRUE), ".qmd"))
+page_available <- file.exists(statue_pages)
+
+format_count <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+n_fragments <- format_count(nrow(fragments))
+n_statues <- format_count(length(statue_ids))
+n_pages <- format_count(sum(page_available))
+
+# Accept either capitalization of the existing overview page filename.
+first_existing <- function(paths) {
+  hits <- paths[file.exists(paths)]
+  if (length(hits)) hits[[1L]] else paths[[1L]]
+}
+statues_index <- first_existing(c("Statues.qmd", "statues.qmd"))
+```
+
+::::: {.rd-home}
+
+:::: {.rd-hero}
+
+::: {.rd-eyebrow}
+DIGITAL RESEARCH CATALOGUE
+:::
+
+# The statuary of Radjedef {.rd-hero-title .unnumbered}
+
+::: {.rd-hero-subtitle}
+Fragments, documentation and proposed reconstructions
+:::
 
 
-In 1900, Émile Chassinat initiated excavations of the pyramid complex of King Radjedef (Old Kingdom, 4th Dynasty, ca. 2560 BCE) at Abu Rawash (30.0323° N, 31.0747° E), on behalf of the Institut français d’archéologie orientale (IFAO). His work concentrated primarily on the funerary temple located east of the pyramid, one of the earliest monumental temples of the Old Kingdom. Despite its importance for the understanding of early royal cult architecture, this temple has never been fully published.
+```{r}
+#| label: home-primary-navigation
+#| results: asis
+cat(sprintf('[Explore the statues](%s){.rd-button .rd-button-primary} [Browse the fragment data](data.qmd){.rd-button .rd-button-secondary}\n\n', statues_index))
+```
 
-During the clearing of the temple area, Chassinat uncovered a large boat-shaped pit containing numerous fragments of royal quartzite statues. These remarkable finds were documented only briefly at the time and published in isolation, without a comprehensive architectural or contextual study of the temple itself. As a result, the relationship between the temple’s layout, its cultic function, and its statuary program remains insufficiently understood.
+::::
 
-The present project aims to address this gap by producing a complete scholarly publication of Radjedef’s funerary temple, integrating architectural remains, stratigraphy, excavation history, and associated finds. The statuary, excavated within the temple precinct, will be studied and published as part of the temple’s original decorative and ritual apparatus, rather than as an isolated corpus.
+:::: {.rd-metrics}
 
-The results will be published in a collective monograph entitled “Abu Rawash II. The funerary temple and the statues of Radjedef” in the Fouilles de l’Institut français d’archéologie orientale (FIFAO) series. The publication project is directed by Drs. Yann Tristant and Mélanie Flossman-Schütze.
+::: {.rd-metric}
+[`r n_fragments`]{.rd-metric-number}
+
+Fragment records
+:::
+
+::: {.rd-metric}
+[`r n_statues`]{.rd-metric-number}
+
+Reconstruction entries
+:::
+
+::: {.rd-metric}
+[`r n_pages`]{.rd-metric-number}
+
+Individual statue pages
+:::
+
+::::
+
+::: {.rd-metric-note}
+Figures are calculated from the research database and available catalogue source files at render time. A fragment record may describe a composite group; reconstruction entries represent research hypotheses, not a definitive count of ancient statues.
+:::
+
+## Explore the collection {.unnumbered}
+
+:::: {.rd-card-grid}
+
+::: {.rd-card}
+[01 / RECONSTRUCTIONS]{.rd-card-kicker}
+
+### Statue catalogue
+
+Browse the individual statue reconstructions, their associated fragments, measurements and available drawings. The catalogue distinguishes proposed associations from the material records on which they are based.
+
+```{r}
+#| label: home-statues-link
+#| results: asis
+cat(sprintf('[View all statues](%s){.rd-card-link}\n\n', statues_index))
+```
+:::
+
+::: {.rd-card}
+[02 / DOCUMENTATION]{.rd-card-kicker}
+
+### Fragment database
+
+Explore the inventory at record level, including identifiers, material, dimensions, categories, polychromy and other recorded archaeological observations.
+
+[Open the database](data.qmd){.rd-card-link}
+:::
+
+::: {.rd-card}
+[03 / RESEARCH PROCESS]{.rd-card-kicker}
+
+### Data quality
+
+Examine the consistency and completeness of the research data. This section supports the identification of records requiring further review and the documentation of ongoing data curation.
+
+[View data quality](data_quality.qmd){.rd-card-link}
+:::
+
+::::
+
+## Browse individual reconstructions {.unnumbered}
+
+Choose a statue to open its catalogue page.
+
+::: {.rd-statue-links}
+```{r}
+#| label: home-statue-links
+#| results: asis
+if (any(page_available)) {
+  cat(paste(sprintf('[%s](%s)', statue_ids[page_available], statue_pages[page_available]), collapse = " "), "\n\n", sep = "")
+} else {
+  cat("Individual catalogue pages have not yet been generated.\n\n")
+}
+```
+:::
+
+:::: {.rd-context-grid}
+
+::: {.rd-context}
+## About the research {.unnumbered}
+
+The study of fragmentary royal sculpture depends on the careful distinction between surviving material, documented observations and interpretive reconstruction. This digital catalogue is designed to support that distinction by keeping the fragment inventory accessible alongside the statue-level groupings.
+
+The records and proposed associations are subject to ongoing review. The website should therefore be understood as an evolving research resource rather than a finalized corpus.
+:::
+
+::: {.rd-context}
+## Data and reproducibility {.unnumbered}
+
+The website is generated with R and Quarto from a centrally maintained research database. Shared data-processing functions and catalogue templates ensure that the same underlying records inform the individual pages and their derived outputs.
+
+The source code and version history are available in the project's GitHub repository. For scholarly references, record the date or repository revision consulted; observe the credits and applicable permissions for individual images and drawings.
+
+[View project repository](https://github.com/MarkusKut/radjedef){.rd-card-link}
+:::
+
+::::
+
+:::::
