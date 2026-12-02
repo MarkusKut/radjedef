@@ -11,10 +11,9 @@ library(plotly)
 library(lubridate)
 library(DT)
 
-source("R/load_data.R")
 source("R/helpers.R")
 
-db <- load_radjedef_data()
+db <- readRDS("_generated/radjedef.rds")
 
 fragments <- db$fragments
 statues <- db$statues

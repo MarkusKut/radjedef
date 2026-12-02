@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: docs
   execute-dir: project
+  pre-render:
+    - R/build_data.R
 
 website:
   title: "Radjedef Database"

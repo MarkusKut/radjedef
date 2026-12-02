@@ -5,10 +5,6 @@ format:
   docx:
     reference-doc: ../custom-reference.docx
 
-  pdf:
-    pdf-engine: lualatex
-    keep-tex: true
-
 format-links:
   - pdf
   - docx
