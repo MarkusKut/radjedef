@@ -5,7 +5,9 @@ format:
     toc: false
     css: home.css
     page-layout: full
+    
 format-links: false
+
 execute:
   echo: false
   warning: false
@@ -27,6 +29,12 @@ statue_pages <- file.path(
   paste0(gsub(" ", "-", statue_ids, fixed = TRUE), ".qmd")
 )
 page_available <- file.exists(statue_pages)
+
+statue_links <- sub(
+  "\\.qmd$",
+  ".html",
+  statue_pages
+)
 ```
 
 :::: {.rd-home}
@@ -42,7 +50,7 @@ if (any(page_available)) {
     paste(
       sprintf("[%s](%s)",
               statue_ids[page_available],
-              statue_pages[page_available]),
+              statue_links[page_available]),
       collapse = " "
     ),
     "\n\n",

@@ -11,12 +11,11 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - Statues.qmd
+      - statues.qmd
       - data.qmd
       - data_quality.qmd
       - href: label_template.qmd
         text: Box labels 
-      - about.qmd
 
 format:
   html:

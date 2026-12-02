@@ -301,8 +301,8 @@
     "text": "Data and reproducibility\nThe website is generated with R and Quarto from a centrally maintained research database. Shared data-processing functions and catalogue templates ensure that the same underlying records inform the individual pages and their derived outputs.\nThe source code and version history are available in the project’s GitHub repository. For scholarly references, record the date or repository revision consulted; observe the credits and applicable permissions for individual images and drawings.\nView project repository"
   },
   {
-    "objectID": "Statues.html",
-    "href": "Statues.html",
+    "objectID": "statues.html",
+    "href": "statues.html",
     "title": "Statues",
     "section": "",
     "text": "This section provides access to the individual statue reconstructions and their associated fragments. Select a statue to open its catalogue page.\n\nStatue A Statue B Statue C Statue D Statue E Statue F Statue G Statue H Statue I Statue J Statue K Statue L Statue M Statue N Statue O Statue P Statue Q Statue R Statue S Statue T Statue U Statue V Statue X-1 Statue X-2 Statue X-3 Statue X-4"
