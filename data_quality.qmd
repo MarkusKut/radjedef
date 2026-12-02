@@ -108,7 +108,9 @@ final_output <- bind_rows(
 
 
 ```{r}
-# 3. Create a standard static ggplot
+#| label: unreviewed-fragments
+#| cache: true
+#| cache.extra: !expr tools::md5sum("radjedef_database.xlsx")
 
 p <- final_output %>%
   filter(category %in% c("double number", "kept intact (???)", "unreviewed")) %>%
@@ -163,7 +165,9 @@ ggplotly(p, tooltip = "text")
 
 
 ```{r}
-# 3. Create a standard static ggplot
+#| label: missing-fragments
+#| cache: true
+#| cache.extra: !expr tools::md5sum("radjedef_database.xlsx")
 
 p <- final_output %>%
   filter(category %in% c("missing")) %>%
@@ -201,6 +205,10 @@ ggplotly(p)
 
 
 ```{r}
+#| label: data-missing
+#| cache: true
+#| cache.extra: !expr tools::md5sum("radjedef_database.xlsx")
+
 datatable(final_output %>%
             select(missing_labels, category) %>%
             filter(category %in% c("double number", "kept intact (???)", "unreviewed", "missing")),
@@ -221,6 +229,10 @@ datatable(final_output %>%
 
 
 ```{r}
+#| label: daily-fragment-counts
+#| cache: true
+#| cache.extra: !expr tools::md5sum("radjedef_database.xlsx")
+
 # 3. Create a standard static ggplot
 p <- ggplot(
   data = fragments,
