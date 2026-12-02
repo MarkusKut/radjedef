@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: docs
+  execute-dir: project
 
 website:
   title: "Radjedef Database"
@@ -8,6 +9,7 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - statues.qmd
       - data_quality.qmd
       - data.qmd
       - href: label_template.qmd
@@ -22,5 +24,10 @@ format:
     css: styles.css
     toc: true
 
+filters:
+  - color-text.lua
 
 
+execute:
+  echo: false
+  warning: false

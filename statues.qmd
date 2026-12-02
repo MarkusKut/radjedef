@@ -1,0 +1,49 @@
+---
+title: "Statues"
+---
+
+```{r}
+source("R/setup.R")
+```
+
+This section provides access to the individual statue reconstructions and their associated fragments.
+
+```{r, results='asis'}
+statue_list <- statues |>
+  dplyr::filter(
+    !is.na(statue_id),
+    statue_id != ""
+  ) |>
+  dplyr::distinct(statue_id) |>
+  dplyr::arrange(
+    stringr::str_rank(statue_id, numeric = TRUE)
+  )
+
+for (i in seq_len(nrow(statue_list))) {
+
+  statue_id <- statue_list$statue_id[i]
+
+  page_file <- paste0(
+    stringr::str_replace_all(
+      statue_id,
+      " ",
+      "-"
+    ),
+    ".qmd"
+  )
+
+  page_path <- file.path(
+    "catalogue",
+    page_file
+  )
+
+  cat(
+    "- [",
+    statue_id,
+    "](",
+    page_path,
+    ")\n",
+    sep = ""
+  )
+}
+```

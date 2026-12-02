@@ -1,65 +1,12 @@
 ---
 title: "Data"
-
 execute:
   echo: false
   warning: false
 ---
 
-
-## Data
-
-
 ```{r}
-
-# Radjedef fragments: Excel + R + SQLite workflow
-# Run this file from the folder that contains radjedef_database_starter.xlsx.
-# Required CRAN packages:
-required <- c("readxl", "dplyr", "tidyr", "stringr", "readr",
-              "purrr", "ggplot2", "DBI", "RSQLite", "plotly", "lubridate", "DT")
-missing <- setdiff(required, rownames(installed.packages()))
-if (length(missing) > 0) {
-  stop("Install missing packages first: install.packages(c(",
-       paste(sprintf('"%s"', missing), collapse = ", "), "))")
-}
-
-# Packages
-
-library(readxl)
-library(dplyr)
-library(tidyr)
-library(stringr)
-library(readr)
-library(purrr)
-library(ggplot2)
-library(DBI)
-library(RSQLite)
-library(kableExtra)
-library(officer)
-library(plotly)
-library(lubridate)
-library(DT)
-
-red_text <- function(text) {
-  if (knitr::is_html_output()) {
-    sprintf('<span style="color: red;">%s</span>', text)
-  } else if (knitr::pandoc_to("docx")) {
-    # Generates raw OpenXML via officer
-    format(ftext(text, fp_text(color = "red")), type = "wml")
-  } else {
-    text
-  }
-}
-
-xlsx <- "radjedef_database.xlsx"
-out_dir <- "output"
-dir.create(out_dir, showWarnings = FALSE)
-
-
-fragments <- read_excel(xlsx, sheet = "fragments")
-statues <- read_excel(xlsx, sheet = "statues")
-
-
+source("R/setup.R")
 ```
 
 

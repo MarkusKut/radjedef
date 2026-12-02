@@ -1,0 +1,7 @@
+---
+title: "Statue X-1"
+params:
+  statue_id: "Statue X-1"
+---
+
+{{< include ../_statue_page.qmd >}}

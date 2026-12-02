@@ -1,0 +1,16 @@
+format:
+  html:
+    toc: true
+
+  docx:
+    toc: true
+    reference-doc: ../custom-reference.docx
+
+  pdf:
+    toc: true
+    pdf-engine: lualatex
+    keep-tex: true
+
+format-links:
+  - pdf
+  - docx

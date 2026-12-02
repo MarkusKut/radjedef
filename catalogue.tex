@@ -1,0 +1,774 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Radjedef},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Radjedef}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+
+\section{Statue H}\label{statue-h}
+
+Fragments linked to this reconstruction: \textbf{99}.
+
+Checked: \textbf{98}.
+
+Scanned: \textbf{11}.
+
+Box(es): **NA.
+
+\subsection{Reconstruction}\label{reconstruction}
+
+\subsection{Fragments}\label{fragments}
+
+{Which sorting ? by number of by body part etc?}
+
+Shown: \textbf{31}.
+
+\paragraph{IF-6+236+244}\label{if-6236244}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 43.5 × 37.3 × 25.7 cm* \\
+Material & Pink quartzite with light red strips, small-grained \\
+Category & Lower part of stomack with belt and upper part of
+shendit/legs \\
+Inscription & \emph{nswt-bjtj} (depth of hieroglyphics: 0.2 cm) \\
+Provenance & {to add} \\
+Bibliography & Baud 1999: 46, fig.~4b \\
+\end{longtable}
+}
+
+\paragraph{IF-9}\label{if-9}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 21.0 × 13.0 × 8.2 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Polychromy & Traces of green are visible \\
+Inscription & depth of ???: 1 cm \\
+Provenance & {to add} \\
+Notes & very good example for the inclusions in the stone \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-21}\label{if-21}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 15.5 × 16.5 × 31.0 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Polychromy & Traces of green are visible \\
+Inscription & \emph{ʿnḫ ḏ{[}.t{]}} (depth of hieroglyphics: 0.4 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-22+72}\label{if-2272}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 13.5 × 22.0 × 16.0 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{{[}Rʿ-ḏd=f ʿn{]}ḫ ḏ{[}.t{]}} (depth of
+hieroglyphics: 0.4--0.5 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-26}\label{if-26}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 8.8 × 6.0 × 2.9 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & depth of ???: 1 cm \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-30}\label{if-30}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 3.8 × 13.8 × 18.0 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{{[}bjtj{]}} (depth of hieroglyphics: 0.8 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-33 (alternative: Statue
+F)}\label{if-33-alternative-statue-f}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 19.0 × 6.0 × 13.7 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Polychromy & Traces of blue are visible \\
+Inscription & \emph{{[}nbtj{]} ḫp{[}r-m Rʿ-ḏd=f{]}} (depth of
+hieroglyphics: 0.6--1.3 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-40}\label{if-40}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 9.3 × 11.3 × 14.2 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Polychromy & Traces of orange are visible \\
+Inscription & depth of cartoush: 0.6 cm \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-62}\label{if-62}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 16.0 × 25.5 × 15.5 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{r} (depth of hieroglyphics: 0.5 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-76}\label{if-76}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 3.9 × 8.0 × 5.4 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & depth of serekh/cartoush: 1 cm \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-79}\label{if-79}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 7.6 × 5.7 × 2.5 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & depth of ???: 0.4 cm \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-106}\label{if-106}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 9.1 × 15.1 × 4.0 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{mr{[}y{]}=f} (depth of hieroglyphics: 0.1 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-126}\label{if-126}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 7.0 × 2.4 × 5.0 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{(j)ḫ.t ḥ{[}m-t nswt{]}} (depth of hieroglyphics:
+0.4--0.5 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-135+204}\label{if-135204}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 7.0 × 9.0 × 9.3 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & depth of serekh: 0.3 cm \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-136 (alternative: Statue D, Statue
+E)}\label{if-136-alternative-statue-d-statue-e}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 10.0 × 6.5 × 2.5 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{nsw{[}-bjtj{]}} (depth of hieroglyphics: 0.3 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-147}\label{if-147}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 9.9 × 8.5 × 8.0 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{{[}M{]}rj{[}.t{]}-jtf=s} (depth of hieroglyphics:
+0.2 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-151}\label{if-151}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 4.0 × 3.4 × 5.9 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{ʿnḫ?} (depth of hieroglyphics: 0.5 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-188}\label{if-188}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 13.4 × 8.6 × 13.0 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{{[}ḥr{]}} (depth of hieroglyphics: 0.6 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-189}\label{if-189}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 10.3 × 4.7 × 5.8 cm* \\
+Material & Pink quartzite with light red strips, small-grained \\
+Category & {to add} \\
+Inscription & \emph{nb.t {[}mr{]}y} (depth of hieroglyphics: 0.4--0.5
+cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-197 (alternative: Statue D, Statue
+E)}\label{if-197-alternative-statue-d-statue-e}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 10.3 × 4.5 × 2.2 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{n{[}fr{]}} (depth of hieroglyphics: 0.6 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-265+270}\label{if-265270}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 16.0 × 25.5 × 15.5 cm* \\
+Material & Pink quartzite with light red strips, small-grained \\
+Category & {to add} \\
+Provenance & {to add} \\
+Notes & very good example of the inclusions in the stone \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-292+293+408+L-103}\label{if-292293408l-103}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 36.5 × 23.7 × 25.5 cm* \\
+Material & Pink quartzite with light red strips, small-grained \\
+Category & Part of face with mouth and beard, neck and upper body. \\
+Polychromy & Traces of orange are visible \\
+Bibliography & Baud 1999: 47, fig.~1b \\
+\end{longtable}
+}
+
+\paragraph{IF-425}\label{if-425}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 20.4 × 15.0 × 4.5 cm* \\
+Material & Pink quartzite with light red strips, small-grained \\
+Category & {to add} \\
+Polychromy & Traces of orange are visible \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-559}\label{if-559}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 18.1 × 10.5 × 13.3 cm* \\
+Material & Red quartzite, small-grained \\
+Category & {to add} \\
+Polychromy & Traces of orange are visible \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-705}\label{if-705}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 8.9 × 4.3 × 3.1 cm* \\
+Material & Material is damaged \\
+Category & {to add} \\
+Polychromy & Traces of yellow and black are visible \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-745 (alternative: Statue
+F)}\label{if-745-alternative-statue-f}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 16.4 × 7.1 × 14.0 cm* \\
+Material & Whitish-pink quartzite, small-grained \\
+Category & Part of white crown \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-749}\label{if-749}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 18.5 × 17.5 × 5.8 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Polychromy & Traces of black are visible \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{IF-944 (alternative: Statue
+F)}\label{if-944-alternative-statue-f}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 9.8 × 6.7 × 2.4 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & depth of ???: 1.3 cm \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{L-18}\label{l-18}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 7.0 × 8.3 × 1.9 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{ḫpr} (depth of hieroglyphics: 0.3 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{L-24}\label{l-24}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 19.0 × 6.0 × 13.7 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Polychromy & Traces of blue are visible \\
+Inscription & \emph{{[}nb{]}tj ḫ{[}pr-m Rʿ-ḏd=f{]}} (depth of
+hieroglyphics: 0.6--1.3 cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\paragraph{L-30}\label{l-30}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dimensions & 8.5 × 18.5 × 15.8 cm* \\
+Material & Pink quartzite with light red stripes, small-grained \\
+Category & {to add} \\
+Inscription & \emph{{[}ḥ{]}r {[}ḫpr{]}} (depth of hieroglyphics: 1
+cm) \\
+Provenance & {to add} \\
+Bibliography & unpublished \\
+\end{longtable}
+}
+
+\subsubsection{Further fragments
+associated:}\label{further-fragments-associated}
+
+Shown: \textbf{66}
+
+IF-88; IF-95; IF-112; IF-205; IF-228; IF-238; IF-247; IF-250+498;
+IF-258; IF-261; IF-308; IF-328; IF-374; IF-386; IF-387; IF-392a--b;
+IF-428; IF-434; IF-439; IF-452; IF-453; IF-468; IF-470; IF-485; IF-661;
+IF-664; IF-666; IF-673; IF-680; IF-747; IF-753; IF-757; IF-771; IF-773;
+IF-786; IF-787; IF-791; IF-800; IF-803; IF-814; IF-815; IF-821; IF-824;
+IF-828; IF-830; IF-837; IF-839; IF-841; IF-843; IF-846; IF-877; IF-882;
+IF-886; IF-893; IF-912; IF-918; IF-929; IF-934; IF-938; IF-1056;
+IF-1071; IF-1099; IF-1111; IF-1122; IF-1124; IF-1126
+
+
+
+
+\end{document}

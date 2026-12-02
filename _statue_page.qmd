@@ -1,0 +1,428 @@
+```{r}
+source("R/setup.R")
+source("R/catalogue_helpers.R")
+
+current_statue <- params$statue_id
+
+statue_data <- build_statue_catalogue(
+  fragments = fragments,
+  statue_id = current_statue
+)
+
+selected_ids <- statue_data$selected_ids
+catalogue <- statue_data$catalogue
+further_fragments <- statue_data$further_fragments
+probable_fragments <- statue_data$probable_fragments
+
+statue_record <- statues |>
+  dplyr::filter(statue_id == current_statue) |>
+  dplyr::slice_head(n = 1)
+
+if (nrow(statue_record) == 0) {
+  stop("No entry found in the statues sheet for: ", current_statue)
+}
+```
+
+```{r, results='asis'}
+checked_n <- catalogue |>
+  dplyr::filter(
+    !review_status %in% c("unreviewed", "to check")
+  ) |>
+  nrow()
+
+scanned_n <- catalogue |>
+  dplyr::filter(
+    stringr::str_detect(
+      dplyr::coalesce(scanned, ""),
+      stringr::fixed("yes")
+    )
+  ) |>
+  nrow()
+
+box_text <- statue_record$statue_description[[1]]
+
+cat(
+  "Fragments linked to this reconstruction: **",
+  nrow(catalogue),
+  "**.\n\n",
+
+  "Checked: **",
+  checked_n,
+  "**.\n\n",
+
+  "Scanned: **",
+  scanned_n,
+  "**.\n\n",
+
+  "Box(es): **",
+  box_text,
+  ".**\n\n",
+
+  sep = ""
+)
+```
+
+## Reconstruction
+
+```{r, results='asis'}
+drawing_file <- statue_record$drawing_file[[1]]
+
+if (!is.na(drawing_file) && drawing_file != "") {
+
+  drawing_path <- file.path(
+    "statues",
+    stringr::str_replace_all(current_statue, " ", "-"),
+    drawing_file
+  )
+
+  drawing_credit <- statue_record$drawing_credit[[1]]
+
+  drawing_caption <- if (
+    !is.na(drawing_credit) && drawing_credit != ""
+  ) {
+    paste0(
+      "Proposed reconstruction of ",
+      current_statue,
+      "; © ",
+      drawing_credit,
+      "."
+    )
+  } else {
+    paste0(
+      "Proposed reconstruction of ",
+      current_statue,
+      "."
+    )
+  }
+
+  if (file.exists(drawing_path)) {
+
+    resource_path <- quarto_resource_path(drawing_path)
+
+    if (knitr::pandoc_to("docx")) {
+
+      cat(
+        "![",
+        drawing_caption,
+        "](<",
+        resource_path,
+        ">){height=500px fig-align=\"center\"}\n\n",
+        sep = ""
+      )
+
+    } else if (knitr::is_latex_output()) {
+
+      cat(
+        "![",
+        drawing_caption,
+        "](<",
+        resource_path,
+        ">){width=100% fig-align=\"center\"}\n\n",
+        sep = ""
+      )
+
+    } else if (knitr::is_html_output()) {
+
+      cat(
+        "![",
+        drawing_caption,
+        "](<",
+        resource_path,
+        ">){height=500px fig-align=\"center\"}\n\n",
+        sep = ""
+      )
+    }
+
+  } else {
+
+    cat(
+      "*Reconstruction drawing not found: ",
+      drawing_path,
+      "*\n\n",
+      sep = ""
+    )
+  }
+}
+```
+
+## Fragments
+
+[Which sorting? By inventory number, body part, or another criterion?]{style="color: red;"}
+
+```{r, results='asis'}
+shown_catalogue <- catalogue |>
+  dplyr::filter(included == "yes") |>
+  tidyr::drop_na(included)
+
+cat(
+  "Shown: **",
+  nrow(shown_catalogue),
+  "**.\n\n",
+  sep = ""
+)
+
+for (i in seq_len(nrow(shown_catalogue))) {
+
+  x <- shown_catalogue[i, ]
+
+  assignment_text <- dplyr::coalesce(
+    as.character(x$statue_assignment_raw),
+    ""
+  )
+
+  # Alternative statue assignments
+  if (
+    stringr::str_detect(
+      assignment_text,
+      stringr::fixed(" / Statue ")
+    )
+  ) {
+
+    statue_id_split <- stringr::str_split_1(
+      assignment_text,
+      stringr::fixed(" / ")
+    )
+
+    alternatives <- statue_id_split[
+      !stringr::str_detect(
+        statue_id_split,
+        stringr::fixed(current_statue)
+      )
+    ]
+
+    cat(
+      "#### ",
+      x$num_inv_canonical,
+      " (alternative: ",
+      paste0(alternatives, collapse = ", "),
+      ")",
+      "\n\n",
+      sep = ""
+    )
+
+  } else {
+
+    cat(
+      "#### ",
+      x$num_inv_canonical,
+      "\n\n",
+      sep = ""
+    )
+  }
+
+  # Glued fragments
+  if (
+    !is.na(x$glued_together) &&
+      stringr::str_detect(
+        x$glued_together,
+        stringr::fixed(";")
+      )
+  ) {
+
+    glued_id <- stringr::str_split_1(
+      x$glued_together,
+      stringr::fixed("; ")
+    ) |>
+      stringr::str_sort(numeric = TRUE)
+
+    glued_other <- glued_id[
+      !stringr::str_detect(
+        glued_id,
+        stringr::fixed(x$num_inv_canonical)
+      )
+    ]
+
+    if (length(glued_other) > 0) {
+      cat(
+        "glued with: ",
+        paste0(glued_other, collapse = ", "),
+        "\n\n",
+        sep = ""
+      )
+    }
+  }
+
+  dimensions_display <- if (
+    is.na(x$dimensions_pub)
+  ) {
+    NA_character_
+  } else if (
+    !is.na(x$dim_source) &&
+      x$dim_source == "IFAO"
+  ) {
+    paste0(x$dimensions_pub, "*")
+  } else if (
+    !is.na(x$dim_source) &&
+      x$dim_source != ""
+  ) {
+    paste0(
+      x$dimensions_pub,
+      " (",
+      x$dim_source,
+      ")"
+    )
+  } else {
+    x$dimensions_pub
+  }
+
+  inscription_display <- if (
+    is.na(x$inscription) &&
+      is.na(x$inscription_depth)
+  ) {
+    NA_character_
+  } else if (
+    !is.na(x$inscription) &&
+      stringr::str_starts(
+        x$inscription,
+        stringr::fixed("$")
+      )
+  ) {
+    paste0(
+      "depth of ",
+      stringr::str_split_i(
+        x$inscription,
+        stringr::fixed("$"),
+        2
+      ),
+      ": ",
+      as.numeric(x$inscription_depth),
+      " cm"
+    )
+  } else {
+
+    depth_value <- if (
+      !is.na(x$inscription_depth) &&
+        stringr::str_detect(
+          as.character(x$inscription_depth),
+          stringr::fixed("–")
+        )
+    ) {
+      as.character(x$inscription_depth)
+    } else {
+      suppressWarnings(
+        as.numeric(x$inscription_depth)
+      )
+    }
+
+    paste0(
+      ifelse(
+        is.na(x$inscription),
+        "",
+        paste0("*", x$inscription, "*")
+      ),
+      ifelse(
+        is.na(x$inscription_depth),
+        "",
+        paste0(
+          " (depth of hieroglyphics: ",
+          depth_value,
+          " cm)"
+        )
+      )
+    )
+  }
+
+  meta <- tibble::tibble(
+    Field = c(
+      "Dimensions",
+      "Material",
+      "Category",
+      "Polychromy",
+      "Tool marks",
+      "Inscription",
+      "Provenance",
+      "Notes",
+      "Bibliography"
+    ),
+    Value = c(
+      dimensions_display,
+      x$material_original,
+      x$category_level2,
+      ifelse(
+        !is.na(x$polychromy_present) &&
+          x$polychromy_present == "no",
+        NA_character_,
+        x$polychromy_original
+      ),
+      ifelse(
+        !is.na(x$tool_marks) &&
+          x$tool_marks == "no",
+        NA_character_,
+        x$tool_marks
+      ),
+      inscription_display,
+      x$provenance,
+      x$research_notes,
+      x$bibliography_short
+    )
+  )
+
+  print(
+    knitr::kable(
+      meta |>
+        tidyr::drop_na(Value),
+      format = "simple",
+      padding = 2,
+      align = c("l", "l"),
+      col.names = c("", "")
+    )
+  )
+
+  cat("\n\n")
+}
+```
+
+```{r, results='asis'}
+if (nrow(further_fragments) > 0) {
+
+  cat(
+    "### Further fragments associated:\n\n",
+    "Shown: **",
+    nrow(further_fragments),
+    "**\n\n",
+    sep = ""
+  )
+
+  cat(
+    further_fragments |>
+      dplyr::pull(num_inv_canonical) |>
+      paste0(collapse = "; "),
+    "\n\n",
+    sep = ""
+  )
+}
+```
+
+```{r, results='asis'}
+if (nrow(probable_fragments) > 0) {
+
+  cat(
+    "### Probably associated fragments:\n\n",
+    probable_fragments |>
+      dplyr::pull(num_inv_canonical) |>
+      paste0(collapse = "; "),
+    "\n\n",
+    sep = ""
+  )
+}
+```
+
+```{r}
+#| eval: !expr knitr::is_html_output()
+#| include: !expr knitr::is_html_output()
+
+fragments |>
+  dplyr::filter(
+    record_id %in% selected_ids$record_id,
+    included %in% c("yes", "no")
+  ) |>
+  plotly::plot_ly(
+    x = ~dim_1_cm,
+    y = ~dim_2_cm,
+    z = ~dim_3_cm,
+    text = ~num_inv_canonical,
+    type = "scatter3d",
+    mode = "markers",
+    hoverinfo = "all"
+  )
+```
