@@ -1,5 +1,7 @@
 ---
 title: "Data"
+
+
 execute:
   echo: false
   warning: false
@@ -7,6 +9,7 @@ execute:
 format: 
   html:
     toc: false
+    page-layout: full
 ---
 
 ```{r}

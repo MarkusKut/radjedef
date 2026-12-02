@@ -11,9 +11,9 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - statues.qmd
-      - data_quality.qmd
+      - Statues.qmd
       - data.qmd
+      - data_quality.qmd
       - href: label_template.qmd
         text: Box labels 
       - about.qmd
