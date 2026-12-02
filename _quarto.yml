@@ -3,12 +3,15 @@ project:
   output-dir: docs
 
 website:
-  title: "radjedef_database"
+  title: "Radjedef Database"
   navbar:
     left:
       - href: index.qmd
         text: Home
       - data_quality.qmd
+      - data.qmd
+      - href: label_template.qmd
+        text: Box labels 
       - about.qmd
 
 format:

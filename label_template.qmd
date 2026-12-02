@@ -1,0 +1,174 @@
+---
+title: ""
+
+format: 
+  html: default
+  pdf: 
+    documentclass: scrartcl
+    fontsize: 24pt 
+    include-in-header:
+      text: \pagenumbering{gobble}
+
+execute:
+  echo: false
+  warning: false
+---
+
+
+```{r}
+
+# Radjedef fragments: Excel + R + SQLite workflow
+# Run this file from the folder that contains radjedef_database_starter.xlsx.
+# Required CRAN packages:
+required <- c("readxl", "dplyr", "tidyr", "stringr", "readr",
+              "purrr", "ggplot2", "DBI", "RSQLite")
+missing <- setdiff(required, rownames(installed.packages()))
+if (length(missing) > 0) {
+  stop("Install missing packages first: install.packages(c(",
+       paste(sprintf('"%s"', missing), collapse = ", "), "))")
+}
+
+# Packages
+
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(readr)
+library(purrr)
+library(ggplot2)
+library(DBI)
+library(RSQLite)
+library(kableExtra)
+library(officer)
+library(plotly)
+
+
+xlsx <- "radjedef_database.xlsx"
+out_dir <- "output"
+dir.create(out_dir, showWarnings = FALSE)
+
+
+fragments <- read_excel(xlsx, sheet = "fragments")
+statues <- read_excel(xlsx, sheet = "statues")
+
+
+fragment_boxes <-
+  fragments %>%
+  select(template_Nov2026) %>%
+  drop_na() %>%
+  mutate(across(where(is.character), tolower)) %>%
+  distinct() %>%
+  arrange(str_rank(template_Nov2026, numeric = FALSE)) %>%
+  pull()
+
+```
+
+
+```{r results='asis'}
+
+
+for (i in seq_len(length(fragment_boxes))) {
+  
+  cat(
+    
+    
+    "\\centering",
+    
+    "\\textbf{{\\LARGE Radjedef project}}",
+    "\n\n",
+    
+    
+    "\\textbf{{",
+    fragments %>%
+      filter(tolower(template_Nov2026) ==  fragment_boxes[i]) %>%
+      select(statue_assignment_raw, template_Nov2026) %>%
+      
+      mutate(
+        # 1. Extract the part before "_" (e.g., "StatueA" or "statueD")
+        search_term = str_extract(template_Nov2026, paste0("^[^", "_", "]+"))
+        ) %>%
+      
+      mutate( 
+        # 2. Capture everything after "statue" (e.g., "A" or "D/E")
+        raw_letters = str_match(search_term, regex("^statue\\s*([a-z0-9/]+)", ignore_case = TRUE))[, 2],
+        
+        # 3. Format each letter as "Statue X", verify it is in var1, and rejoin with " / "
+        matched_var1 = if_else(
+          
+        #  coalesce(str_detect(search_term, regex("statue", ignore_case = TRUE)), FALSE),
+           # Only take TRUE path if raw_letters actually matched a "Statue X" pattern
+      !is.na(raw_letters),
+          
+          # TRUE Path
+          map2_chr(raw_letters, statue_assignment_raw, ~ {
+          if (is.na(.x) || is.na(.y)) return(NA_character_)
+          
+          # Split "D/E" -> c("D", "E") -> c("Statue D", "Statue E")
+          letters_vec <- str_split(.x, "/")[[1]] %>% str_trim() %>% str_to_upper()
+          candidates  <- paste("Statue", letters_vec)
+          
+          # Keep only candidates that actually exist in var1
+          valid <- candidates[str_detect(.y, regex(paste0("\\b", candidates, "\\b"), ignore_case = TRUE))]
+          
+          if (length(valid) > 0) paste(valid, collapse = " / ") else NA_character_
+        }),
+        
+        
+        # FALSE Path
+        str_to_sentence(str_replace_all(search_term, "-", " "))
+        
+        )
+      ) %>%
+      pull(matched_var1) %>%
+      unique() %>%
+    paste0(collapse = "; "),
+    "}}\n\n",
+    
+    "\\begingroup\\linespread{0.9}\\scriptsize\\bfseries ",
+    fragments %>%
+      filter(tolower(template_Nov2026) ==  fragment_boxes[i]) %>%
+      select(num_inv_canonical) %>%
+      arrange(str_rank(num_inv_canonical, numeric = TRUE)) %>%
+      unlist() %>%
+      paste0(collapse = "; "),
+    "\\par\\endgroup\n\n",
+    
+    "\\MakeUppercase{{\\textbf{{\\large{{",
+     fragments %>%
+      filter(tolower(template_Nov2026) ==  fragment_boxes[i]) %>%
+      select(scanned) %>%
+      mutate(
+      result = if_else(
+        str_detect(scanned, "yes"),
+        "Scanned",
+        "to be scanned",
+        missing = "Not Scanned")
+      ) %>%
+      distinct(result) %>%
+      paste0(collapse = "; "),
+    "}}}}}} \n\n",
+    
+    "\\textbf{{\\small{{Box no.: ",
+    fragments %>%
+      filter(tolower(template_Nov2026) ==  fragment_boxes[i]) %>%
+      select(template_Nov2026) %>%
+      first() %>%
+      str_extract("(?<=_box).*") %>%
+      paste0(collapse = "; "),
+    "}}}}\n\n",
+    
+    "{{< pagebreak >}}\n\n",
+    
+    sep = ""
+  )
+  
+}
+
+
+
+
+```
+
+
+
