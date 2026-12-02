@@ -1,0 +1,12 @@
+readxl
+dplyr
+tidyr
+stringr
+readr
+purrr
+ggplot2
+DBI
+RSQLite
+kableExtra
+officer
+plotly
