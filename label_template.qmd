@@ -1,21 +1,41 @@
 ---
 title: ""
 
-format: 
-  html: default
-  pdf: 
+params:
+  box: "all"
+
+format:
+  html:
+    title: "Box templates"
+    toc: false
+  pdf:
     documentclass: scrartcl
-    fontsize: 24pt 
+    fontsize: 24pt
+    toc: false
+    number-sections: false
     include-in-header:
       text: \pagenumbering{gobble}
 
 execute:
   echo: false
   warning: false
+  message: false
+  freeze: false
 ---
+
+::: {.content-visible when-format="html"}
+
+Here you can download the box templates for the Radjedef project.
+
+[Download box templates (PDF)](label_template.pdf){.btn .btn-outline-secondary}
+
+:::
+
 
 
 ```{r}
+#| eval: !expr knitr::is_latex_output()
+#| include: false
 
 # Radjedef fragments: Excel + R + SQLite workflow
 # Run this file from the folder that contains radjedef_database_starter.xlsx.
@@ -49,7 +69,8 @@ out_dir <- "output"
 dir.create(out_dir, showWarnings = FALSE)
 
 
-fragments <- read_excel(xlsx, sheet = "fragments")
+fragments <- read_excel(xlsx, sheet = "fragments") %>%
+  mutate(template_Nov2026 = trimws(as.character(template_Nov2026)))
 statues <- read_excel(xlsx, sheet = "statues")
 
 
@@ -57,15 +78,44 @@ fragment_boxes <-
   fragments %>%
   select(template_Nov2026) %>%
   drop_na() %>%
+  filter(template_Nov2026 != "") %>%
   mutate(across(where(is.character), tolower)) %>%
   distinct() %>%
   arrange(str_rank(template_Nov2026, numeric = FALSE)) %>%
   pull()
 
+# Select box names (case-insensitive, exact matches).
+# Accept "all", one name, comma-separated names, or a YAML list.
+requested_boxes <- tolower(trimws(unlist(strsplit(
+  as.character(unlist(params$box)), ",", fixed = TRUE
+))))
+requested_boxes <- unique(requested_boxes[!is.na(requested_boxes) &
+                                            nzchar(requested_boxes)])
+
+if (length(requested_boxes) == 0L) {
+  stop("No box selected. Use 'all' or a name from template_Nov2026.",
+       call. = FALSE)
+}
+
+if (!identical(requested_boxes, "all")) {
+  unknown_boxes <- setdiff(requested_boxes, fragment_boxes)
+  if (length(unknown_boxes) > 0L) {
+    stop(
+      "Unknown box name(s): ", paste(unknown_boxes, collapse = ", "),
+      "\nAvailable boxes: ", paste(fragment_boxes, collapse = ", "),
+      call. = FALSE
+    )
+  }
+  # Keep the original catalogue order even when selecting several boxes.
+  fragment_boxes <- fragment_boxes[fragment_boxes %in% requested_boxes]
+}
+
 ```
 
 
-```{r results='asis'}
+```{r}
+#| eval: !expr knitr::is_latex_output()
+#| results: asis
 
 
 for (i in seq_len(length(fragment_boxes))) {
@@ -158,10 +208,12 @@ for (i in seq_len(length(fragment_boxes))) {
       paste0(collapse = "; "),
     "}}}}\n\n",
     
-    "{{< pagebreak >}}\n\n",
-    
     sep = ""
   )
+
+  if (i < length(fragment_boxes)) {
+    cat("{{< pagebreak >}}\n\n")
+  }
   
 }
 
