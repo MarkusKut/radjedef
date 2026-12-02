@@ -8,6 +8,7 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - data_quality.qmd
       - about.qmd
 
 format:

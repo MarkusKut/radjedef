@@ -1,0 +1,300 @@
+---
+title: "Data quality"
+format: 
+  html: 
+    toc: true
+
+
+execute:
+  echo: false
+  warning: false
+---
+
+
+
+
+```{r}
+
+# Radjedef fragments: Excel + R + SQLite workflow
+# Run this file from the folder that contains radjedef_database_starter.xlsx.
+# Required CRAN packages:
+required <- c("readxl", "dplyr", "tidyr", "stringr", "readr",
+              "purrr", "ggplot2", "DBI", "RSQLite", "plotly", "lubridate", "DT")
+missing <- setdiff(required, rownames(installed.packages()))
+if (length(missing) > 0) {
+  stop("Install missing packages first: install.packages(c(",
+       paste(sprintf('"%s"', missing), collapse = ", "), "))")
+}
+
+# Packages
+
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(readr)
+library(purrr)
+library(ggplot2)
+library(DBI)
+library(RSQLite)
+library(kableExtra)
+library(officer)
+library(plotly)
+library(lubridate)
+library(DT)
+
+red_text <- function(text) {
+  if (knitr::is_html_output()) {
+    sprintf('<span style="color: red;">%s</span>', text)
+  } else if (knitr::pandoc_to("docx")) {
+    # Generates raw OpenXML via officer
+    format(ftext(text, fp_text(color = "red")), type = "wml")
+  } else {
+    text
+  }
+}
+
+xlsx <- "radjedef_database.xlsx"
+out_dir <- "output"
+dir.create(out_dir, showWarnings = FALSE)
+
+
+fragments <- read_excel(xlsx, sheet = "fragments")
+statues <- read_excel(xlsx, sheet = "statues")
+
+
+
+```
+
+
+# Missing and unreviewed fragments 
+
+
+
+
+
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(stringr)
+
+# Step 1: Parse everything
+parsed <- fragments %>%
+  mutate(
+    prefix = str_extract(num_inv_canonical, "^[A-Za-z]+-?"),
+    parts = str_split(str_remove(num_inv_canonical, "^[A-Za-z]+-?"), "\\+")
+  ) %>%
+  unnest(parts) %>%
+  mutate(
+    parts = str_trim(parts),
+    ends_with_single_q = str_detect(parts, "(?<!\\?)\\?$"),
+    is_valid_present = !str_detect(parts, "\\?"),
+    seq_num = if_else(
+      is_valid_present | ends_with_single_q,
+      as.integer(str_extract(parts, "^\\d+")),
+      NA_integer_
+    )
+  ) %>%
+  filter(!str_starts(prefix, "L-"))
+
+# Step 2: Compute missing, "given with ?", and "double number"
+missing_seq <- parsed %>%
+  filter(!is.na(seq_num)) %>%
+  group_by(prefix) %>%
+  summarise(
+    present = list(unique(seq_num[which(is_valid_present)])),
+    uncertain = list(unique(seq_num[which(ends_with_single_q)])),
+    min_val = min(seq_num),
+    max_val = max(seq_num),
+    .groups = "drop"
+  ) %>%
+  rowwise() %>%
+  mutate(
+    double_nums = list(intersect(present, uncertain)),
+    true_missing_nums = list(setdiff(min_val:max_val, present)),
+    all_target_nums = list(sort(unique(c(true_missing_nums, double_nums)))),
+    category = list(case_when(
+      all_target_nums %in% double_nums ~ "double number",
+      all_target_nums %in% uncertain   ~ "given with ?",
+      TRUE                             ~ "missing"
+    )),
+    missing_labels = list(paste0(prefix, all_target_nums))
+  ) %>%
+  select(prefix, min_val, max_val, missing_labels, category) %>%
+  unnest(c(missing_labels, category)) %>%
+  # Join back to fragments so "given with ?" and "double number" rows recover all their metadata
+  left_join(
+    fragments %>% mutate(match_key = str_remove(num_inv_canonical, "\\?$")),
+    by = c("missing_labels" = "match_key")
+  )
+
+# Step 3: Keep strings containing '???' intact WITH all original columns
+triple_q_rows <- fragments %>%
+  filter(str_detect(num_inv_canonical, "\\?{3}")) %>%
+  mutate(
+    prefix = str_extract(num_inv_canonical, "^[A-Za-z]+-?"),
+    missing_labels = num_inv_canonical,
+    category = "kept intact (???)"
+  ) %>%
+  filter(!str_starts(prefix, "L-"))
+
+# Step 4: Extract review_status rows WITH all original columns
+review_rows <- fragments %>%
+  filter(!is.na(review_status)) %>%
+  mutate(
+    prefix = str_extract(num_inv_canonical, "^[A-Za-z]+-?"),
+    missing_labels = num_inv_canonical,
+    category = as.character(review_status)
+  ) %>%
+  filter(!str_starts(prefix, "L-"))
+
+# Step 5: Stack everything together (all columns from fragments are preserved!)
+final_output <- bind_rows(
+  missing_seq,
+  triple_q_rows,
+  review_rows
+) %>%
+  # Optional: put key summary columns first, followed by all original columns
+  select(prefix, missing_labels, category, min_val, max_val, everything())
+
+
+```
+
+## Unreviewed fragments
+
+
+```{r}
+# 3. Create a standard static ggplot
+
+p <- final_output %>%
+  filter(category %in% c("double number", "kept intact (???)", "unreviewed")) %>%
+ggplot(
+  aes(
+    x = category,
+    text = paste0(
+      "<b>Inventory no.:</b> ", num_inv_canonical, "<br>",
+      "<b>Dimensions:</b> ", paste0(
+        format(as.numeric(dim_1_cm), digits = 3, format = "f"), " × ",
+        format(as.numeric(dim_2_cm), digits = 3, format = "f"), " × ",
+        format(as.numeric(dim_3_cm), digits = 3, format = "f"), " cm"
+      ), "<br>",
+      "<b>Material:</b> ", material_original, "<br>",
+      "<b>Category:</b> ", category_level2, "<br>",
+      "<b>Polychromy:</b> ", polychromy_original, "<br>",
+      "<b>Tool marks:</b> ", tool_marks, "<br>",
+      "<b>Inscription:</b> ", inscription, "<br>",
+      "<b>Provenance:</b> ", provenance, "<br>",
+      "<b>Notes:</b> ", research_notes, "<br>",
+      "<b>Bibliography:</b> ", bibliography_short, "<br>"
+    ),
+    fill = num_inv_canonical
+  )
+) +
+  geom_bar(position = "stack") +
+  labs(
+    x = "Review status",
+    y = "Count"
+  ) +
+  geom_text(
+   stat = "count",
+    # 2. Keep standard '\n' in 'label' so ggplot2 renders clean text ON the bars
+   aes(label = str_replace(num_inv_canonical, "\\+.*", "...")),
+    position = position_stack(vjust = 0.5),
+    color = "white",
+    fontface = "bold"
+  ) +
+  theme_minimal() +
+ # coord_flip() +
+  theme(
+    legend.position = "none"
+  )
+
+
+ggplotly(p, tooltip = "text")
+```
+
+
+## Missing fragments
+
+
+
+```{r}
+# 3. Create a standard static ggplot
+
+p <- final_output %>%
+  filter(category %in% c("missing")) %>%
+ggplot(
+  aes(
+    x = category,
+    fill = factor(num_inv_canonical) # Ensures discrete stacking
+  )
+) +
+  geom_bar() +
+  labs(
+    x = "Review status",
+    y = "Count"
+  ) +
+  geom_text(
+    stat = "count",                          # Collapses rows to 1 label per segment
+    aes(label = factor(num_inv_canonical)),                       # Grabs the num_inv_canonical value
+    position = position_stack(vjust = 0.5),  # Centers text inside the bar segment
+    color = "white",
+    fontface = "bold"
+  ) +
+  theme_minimal() +
+  coord_flip() +
+  theme(
+    legend.position = "none"
+  )
+
+
+ggplotly(p)
+```
+
+
+## Data
+
+
+
+```{r}
+datatable(final_output %>%
+            select(missing_labels, category) %>%
+            filter(category %in% c("double number", "kept intact (???)", "unreviewed", "missing")),
+           filter = "top",
+  options = list(
+    pageLength = 20,
+    autoWidth = TRUE
+  ))
+```
+
+
+
+
+
+
+
+# Daily fragements counts
+
+
+```{r}
+# 3. Create a standard static ggplot
+p <- ggplot(
+  data = fragments,
+  aes(
+    x = ymd(review_status)
+  )
+) +
+  geom_bar() +
+  scale_x_date(date_labels = "%Y-%m-%d", date_breaks = "1 day") +
+  labs(
+    x = "Date",
+    y = "Count"
+  ) +
+  theme_minimal()
+
+
+# 4. Convert to an interactive Plotly chart
+ggplotly(p)
+```
+
