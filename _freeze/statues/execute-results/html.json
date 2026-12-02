@@ -1,0 +1,15 @@
+{
+  "hash": "505b3f8be0c64c8ed20ece8ef8e48040",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Statues\"\n---\n\n\n::: {.cell}\n\n:::\n\n\nThis section provides access to the individual statue reconstructions and their associated fragments.\n\n- [Statue A](catalogue/Statue-A.qmd)\n- [Statue B](catalogue/Statue-B.qmd)\n- [Statue C](catalogue/Statue-C.qmd)\n- [Statue D](catalogue/Statue-D.qmd)\n- [Statue E](catalogue/Statue-E.qmd)\n- [Statue F](catalogue/Statue-F.qmd)\n- [Statue G](catalogue/Statue-G.qmd)\n- [Statue H](catalogue/Statue-H.qmd)\n- [Statue I](catalogue/Statue-I.qmd)\n- [Statue J](catalogue/Statue-J.qmd)\n- [Statue K](catalogue/Statue-K.qmd)\n- [Statue L](catalogue/Statue-L.qmd)\n- [Statue M](catalogue/Statue-M.qmd)\n- [Statue N](catalogue/Statue-N.qmd)\n- [Statue O](catalogue/Statue-O.qmd)\n- [Statue P](catalogue/Statue-P.qmd)\n- [Statue Q](catalogue/Statue-Q.qmd)\n- [Statue R](catalogue/Statue-R.qmd)\n- [Statue S](catalogue/Statue-S.qmd)\n- [Statue T](catalogue/Statue-T.qmd)\n- [Statue U](catalogue/Statue-U.qmd)\n- [Statue V](catalogue/Statue-V.qmd)\n- [Statue X-1](catalogue/Statue-X-1.qmd)\n- [Statue X-2](catalogue/Statue-X-2.qmd)\n- [Statue X-3](catalogue/Statue-X-3.qmd)\n- [Statue X-4](catalogue/Statue-X-4.qmd)\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

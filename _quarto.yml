@@ -31,3 +31,5 @@ filters:
 execute:
   echo: false
   warning: false
+  message: false
+  freeze: auto

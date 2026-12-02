@@ -1,0 +1,17 @@
+{
+  "hash": "e10e14e7e904c864a55a1d6b46c713e7",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Statue X-2\"\nparams:\n  statue_id: \"Statue X-2\"\n---\n\n\n::: {.cell}\n\n:::\n\n\nFragments linked to this reconstruction: **4**.\n\nChecked: **4**.\n\nScanned: **0**.\n\nBox(es): **NA.**\n\n## Reconstruction\n\n*Reconstruction drawing not found: statues/Statue-X-2/Statue - X-2.pdf*\n\n## Fragments\n\n[Which sorting? By inventory number, body part, or another criterion?]{style=\"color: red;\"}\n\nShown: **3**.\n\n#### IF-532 (alternative: Statue F)\n\n                                                \n--------------  --------------------------------\nDimensions      6.1 × 3.3 × 4.9 cm*             \nMaterial        White quartzite, small-grained  \nCategory        [ to add ]{color=\"red\"}         \nPolychromy      Traces of orange are visible    \nProvenance      [ to add ]{color=\"red\"}         \nBibliography    unpublished                     \n--------------  --------------------------------\n\n\n#### IF-1090 (alternative: Statue F)\n\n                                                                                                  \n--------------  ----------------------------------------------------------------------------------\nDimensions      6.8 × 3.5 × 3.8 cm*                                                               \nMaterial        White quartzite, small-grained                                                    \nCategory        Left ellbow of smaller statue                                                     \nPolychromy      Traces of orange are visible; also black of the conjunction between body and arm  \nProvenance      [ to add ]{color=\"red\"}                                                           \nBibliography    unpublished                                                                       \n--------------  ----------------------------------------------------------------------------------\n\n\n#### IF-1098 (alternative: Statue F)\n\n                                                                                            \n--------------  ----------------------------------------------------------------------------\nDimensions      5.2 × 3.0 × 5.0 cm*                                                         \nMaterial        White quartzite, small-grained                                              \nCategory        [ to add ]{color=\"red\"}                                                     \nPolychromy      Traces of yellow are visible; maybe also black of the arm body conjunction  \nProvenance      [ to add ]{color=\"red\"}                                                     \nBibliography    unpublished                                                                 \n--------------  ----------------------------------------------------------------------------\n\n### Further fragments associated:\n\nShown: **1**\n\nL-81\n\n\n\n\n\n",
+    "supporting": [
+      "Statue-X-2_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": null,
+    "postProcess": false
+  }
+}

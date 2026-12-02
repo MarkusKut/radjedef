@@ -1,0 +1,17 @@
+{
+  "hash": "c8e03820f51e4cb9abbeef5f4de7d26a",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Statue X-1\"\nparams:\n  statue_id: \"Statue X-1\"\n---\n\n\n::: {.cell}\n\n:::\n\n\nFragments linked to this reconstruction: **3**.\n\nChecked: **3**.\n\nScanned: **1**.\n\nBox(es): **NA.**\n\n## Reconstruction\n\n*Reconstruction drawing not found: statues/Statue-X-1/Statue - X-1.pdf*\n\n## Fragments\n\n[Which sorting? By inventory number, body part, or another criterion?]{style=\"color: red;\"}\n\nShown: **3**.\n\n#### IF-636 (alternative: Statue F)\n\n                                                \n--------------  --------------------------------\nDimensions      5.9 × 3.7 × 1.5 cm*             \nMaterial        White quartzite, small-grained  \nCategory        Part of the hand                \nPolychromy      Traces of orange are visible    \nProvenance      [ to add ]{color=\"red\"}         \nBibliography    unpublished                     \n--------------  --------------------------------\n\n\n#### IF-1062 (alternative: Statue F)\n\n                                                 \n--------------  ---------------------------------\nDimensions      17.7 × 10.8 × 7.3 cm*            \nMaterial        White quartzite, coarse grained  \nCategory        right shoulder                   \nProvenance      [ to add ]{color=\"red\"}          \nBibliography    unpublished                      \n--------------  ---------------------------------\n\n\n#### IF-1065 (alternative: Statue F)\n\n                                                                       \n------------  ---------------------------------------------------------\nDimensions    6.7 × 8.2 × 9.0 cm*                                      \nMaterial      White quartzite, small-grained                           \nCategory      [ to add ]{color=\"red\"}                                  \nPolychromy    Traces of black are visible on the left arm conjunction  \n------------  ---------------------------------------------------------\n\n\n\n\n\n\n\n",
+    "supporting": [
+      "Statue-X-1_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": null,
+    "postProcess": false
+  }
+}
