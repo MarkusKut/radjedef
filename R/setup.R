@@ -10,6 +10,7 @@ library(officer)
 library(plotly)
 library(lubridate)
 library(DT)
+library(leaflet)
 
 source("R/helpers.R")
 
@@ -17,3 +18,4 @@ db <- readRDS("_generated/radjedef.rds")
 
 fragments <- db$fragments
 statues <- db$statues
+locations <- db$locations

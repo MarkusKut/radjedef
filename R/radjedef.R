@@ -810,3 +810,41 @@ paste0(
   collapse = "; "
 )
 
+
+
+
+
+
+
+
+
+
+
+
+# Clean text casing/spaces so names match reliably
+coords_df <- locations |> mutate(location_clean = trimws(tolower(location)))
+data_df   <- fragments   |> 
+  mutate(location_clean = trimws(tolower(location))) %>%
+  add_count(location_clean, name = "location_count")
+ 
+# Merge coordinates onto your data
+map_data <- data_df |>
+  left_join(coords_df, by = "location_clean") |>
+  # Remove rows missing coordinates so Leaflet doesn't throw warnings
+  filter(!is.na(coordiate_lat) & !is.na(coordiate_long))
+
+leaflet(data = map_data) |>
+  addTiles() |>
+  addMarkers(
+    lng = ~coordiate_long,
+    lat = ~coordiate_lat,
+    popup = ~paste0(
+      "<b>Location:</b> ", location.x, "<br>",
+      "<b>No. of fragments:</b> ", location_count
+    )
+  )
+
+
+
+
+

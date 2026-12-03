@@ -29,8 +29,15 @@ load_radjedef_data <- function(
     sheet = "statues"
   )
   
+  locations <- readxl::read_excel(
+    xlsx,
+    sheet = "locations"
+  )
+  
+  
   list(
     fragments = fragments,
-    statues = statues
+    statues = statues,
+    locations = locations
   )
 }

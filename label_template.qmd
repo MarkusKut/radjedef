@@ -2,7 +2,7 @@
 title: ""
 
 params:
-  box: "all"
+  box: all
 
 format:
   html:

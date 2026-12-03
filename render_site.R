@@ -7,6 +7,12 @@ quarto::quarto_render(
 )
 
 
+#Render only one page:
+quarto::quarto_render(
+  "label_template.qmd",
+  cache_refresh = TRUE
+)
+
 # source("render_site.R")
 # source("R/build_data.R")
 

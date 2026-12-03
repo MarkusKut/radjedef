@@ -58,7 +58,7 @@ statues_index <- "Statues.html"
 DIGITAL RESEARCH CATALOGUE
 :::
 
-# The statuary of Radjedef {.rd-hero-title .unnumbered}
+# The Statuary of Radjedef {.rd-hero-title .unnumbered}
 
 ::: {.rd-hero-subtitle}
 Fragments, documentation and proposed reconstructions
@@ -98,6 +98,55 @@ Individual statue pages
 ::: {.rd-metric-note}
 Figures are calculated from the research database and available catalogue source files at render time. A fragment record may describe a composite group; reconstruction entries represent research hypotheses, not a definitive count of ancient statues.
 :::
+
+
+```{r}
+#| echo: false
+#| warning: false
+
+library(leaflet)
+library(leaflet.providers)
+
+
+radjedefIcon <- makeIcon(
+  iconUrl = "assets/radjedef_icon_small.png",
+  iconWidth = 50, iconHeight = 67,
+  iconAnchorX = 0, iconAnchorY = 0,
+  shadowUrl = "assets/radjedef_icon-shadow_small.png",
+  shadowWidth = 50, shadowHeight = 67,
+  shadowAnchorX = 0, shadowAnchorY = 0
+)
+
+
+# Clean text casing/spaces so names match reliably
+coords_df <- locations |> mutate(location_clean = trimws(tolower(location)))
+data_df   <- fragments   |> 
+  mutate(location_clean = trimws(tolower(location))) %>%
+  add_count(location_clean, name = "location_count")
+ 
+# Merge coordinates onto your data
+map_data <- data_df |>
+  left_join(coords_df, by = "location_clean") |>
+  # Remove rows missing coordinates so Leaflet doesn't throw warnings
+  filter(!is.na(coordiate_lat) & !is.na(coordiate_long))
+
+leaflet(data = map_data) |>
+  addTiles() |>
+  addProviderTiles("Stadia.StamenTonerLite") %>%
+  addMarkers(
+    lng = ~coordiate_long,
+    lat = ~coordiate_lat,
+    popup = ~paste0(
+      "<b>Location:</b> ", location.x, "<br>",
+      "<b>No. of fragments:</b> ", location_count
+    ),
+    icon = radjedefIcon
+  )
+
+
+
+
+```
 
 ## Explore the collection {.unnumbered}
 
