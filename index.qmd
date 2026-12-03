@@ -131,8 +131,15 @@ map_data <- data_df |>
   filter(!is.na(coordiate_lat) & !is.na(coordiate_long))
 
 leaflet(data = map_data) |>
-  addTiles() |>
-  addProviderTiles("Stadia.StamenTonerLite") %>%
+  addTiles(
+        urlTemplate = "https://tiles.stadiamaps.com/tiles/outdoors/{z}/{x}/{y}{r}.png?api_key=f6a7bbeb-6659-4b65-beb4-f8a6eded45d4",
+        attribution = paste('&copy; <a href="https://stadiamaps.com/" target="_blank">Stadia Maps</a> ' ,
+                            '&copy; <a href="https://stamen.com/" target="_blank">Stamen Design</a> ' ,
+                            '&copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> ' ,
+                            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'),
+        options = tileOptions(variant='stamen_toner_lite', apikey = 'f6a7bbeb-6659-4b65-beb4-f8a6eded45d4')
+      ) %>%
+  addProviderTiles(provider = "Stadia.StamenTonerLite") %>%
   addMarkers(
     lng = ~coordiate_long,
     lat = ~coordiate_lat,
