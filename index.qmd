@@ -139,7 +139,7 @@ leaflet(data = map_data) |>
                             '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'),
         options = tileOptions(variant='stamen_toner_lite', apikey = 'd668364b-1dda-4588-a218-8df0b36ac707')
       ) %>%
-  addProviderTiles(provider = "Stadia.StamenTonerLite") %>%
+  #addProviderTiles(provider = "Stadia.StamenTonerLite") %>%
   addMarkers(
     lng = ~coordiate_long,
     lat = ~coordiate_lat,
