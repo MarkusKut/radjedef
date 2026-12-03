@@ -18,6 +18,14 @@ statue_record <- statues |>
   dplyr::filter(statue_id == current_statue) |>
   dplyr::slice_head(n = 1)
 
+box_label_text <- catalogue %>% 
+      select(template_Nov2026) %>%
+      distinct() %>%
+      dplyr::arrange(
+        stringr::str_rank(template_Nov2026, numeric = TRUE)
+      ) %>%
+    dplyr::pull(template_Nov2026)
+
 if (nrow(statue_record) == 0) {
   stop("No entry found in the statues sheet for: ", current_statue)
 }
@@ -39,12 +47,15 @@ scanned_n <- catalogue |>
   ) |>
   nrow()
 
-box_text <- statue_record$statue_description[[1]]
+description_text <- statue_record$statue_description[[1]]
+
 
 cat(
   "Fragments linked to this reconstruction: **",
   nrow(catalogue),
   "**.\n\n",
+  description_text,
+  ".\n\n",
 
   "Checked: **",
   checked_n,
@@ -54,13 +65,26 @@ cat(
   scanned_n,
   "**.\n\n",
 
-  "Box(es): **",
-  box_text,
-  ".**\n\n",
+  sep = ""
+)
+```
+
+
+
+::: {style="line-height: 0.5;"}
+
+```{r, results='asis'}
+cat(
+   "Box(es):\n\n - ",
+   box_label_text %>%
+    paste0(collapse = ";\n\n - "),
+  "\n\n",
 
   sep = ""
 )
 ```
+
+:::
 
 ## Reconstruction
 

@@ -69,6 +69,7 @@ build_statue_catalogue <- function(fragments, statue_id) {
     dplyr::arrange(
       stringr::str_rank(num_inv_canonical, numeric = TRUE)
     )
+  
 
   list(
     selected_ids = selected_ids,

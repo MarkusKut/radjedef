@@ -2,7 +2,7 @@
 # Run this file from the folder that contains radjedef_database_starter.xlsx.
 # Required CRAN packages:
 required <- c("readxl", "dplyr", "tidyr", "stringr", "readr",
-              "purrr", "ggplot2", "DBI", "RSQLite", "lubridate", "plotly")
+              "purrr", "ggplot2", "DBI", "RSQLite", "lubridate", "plotly", "ggcube")
 missing <- setdiff(required, rownames(installed.packages()))
 if (length(missing) > 0) {
   stop("Install missing packages first: install.packages(c(",
@@ -35,7 +35,7 @@ dir.create(out_dir, showWarnings = FALSE)
 fragments <- read_excel(xlsx, sheet = "fragments")
 statues <- read_excel(xlsx, sheet = "statues")
 
-inventaire_shuk <- read_excel("inventaire_shuk.xlsx")
+inventaire_shuk <- read_excel("~/Documents/Arbeit/Redjedef/Radjedef/ressources/inventaire_shuk.xlsx")
 
 
 
@@ -720,3 +720,93 @@ p <- final_output %>%
 
 
 ggplotly(p, tooltip = "text")
+
+
+
+
+
+
+
+
+
+
+
+source("R/setup.R")
+source("R/catalogue_helpers.R")
+
+current_statue <- statue_assignment_raw_sep
+
+statue_data <- build_statue_catalogue(
+  fragments = fragments,
+  statue_id = current_statue
+)
+
+selected_ids <- statue_data$selected_ids
+catalogue <- statue_data$catalogue
+further_fragments <- statue_data$further_fragments
+probable_fragments <- statue_data$probable_fragments
+
+statue_record <- statues |>
+  dplyr::filter(statue_id == current_statue) |>
+  dplyr::slice_head(n = 1)
+
+if (nrow(statue_record) == 0) {
+  stop("No entry found in the statues sheet for: ", current_statue)
+}
+
+
+
+
+
+
+checked_n <- catalogue |>
+  dplyr::filter(
+    !review_status %in% c("unreviewed", "to check")
+  ) |>
+  nrow()
+
+scanned_n <- catalogue |>
+  dplyr::filter(
+    stringr::str_detect(
+      dplyr::coalesce(scanned, ""),
+      stringr::fixed("yes")
+    )
+  ) |>
+  nrow()
+
+description_text <- statue_record$statue_description[[1]]
+
+cat(
+  "Fragments linked to this reconstruction: **",
+  nrow(catalogue),
+  "**.\n\n",
+  description_text,
+  ".\n\n",
+  
+  "Checked: **",
+  checked_n,
+  "**.\n\n",
+  
+  "Scanned: **",
+  scanned_n,
+  "**.\n\n",
+  
+  "Box(es): **",
+  NA,
+  ".**\n\n",
+  
+  sep = ""
+)
+
+
+paste0(
+  catalogue %>% 
+    select(template_Nov2026) %>%
+    distinct() %>%
+    dplyr::arrange(
+      stringr::str_rank(template_Nov2026, numeric = TRUE)
+    ) %>%
+    dplyr::pull(template_Nov2026),
+  collapse = "; "
+)
+
