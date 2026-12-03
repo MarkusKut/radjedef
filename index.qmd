@@ -132,12 +132,12 @@ map_data <- data_df |>
 
 leaflet(data = map_data) |>
   addTiles(
-        urlTemplate = "https://tiles.stadiamaps.com/tiles/outdoors/{z}/{x}/{y}{r}.png?api_key=f6a7bbeb-6659-4b65-beb4-f8a6eded45d4",
+        urlTemplate = "https://tiles.stadiamaps.com/tiles/outdoors/{z}/{x}/{y}{r}.png?api_key=d668364b-1dda-4588-a218-8df0b36ac707",
         attribution = paste('&copy; <a href="https://stadiamaps.com/" target="_blank">Stadia Maps</a> ' ,
                             '&copy; <a href="https://stamen.com/" target="_blank">Stamen Design</a> ' ,
                             '&copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> ' ,
                             '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'),
-        options = tileOptions(variant='stamen_toner_lite', apikey = 'f6a7bbeb-6659-4b65-beb4-f8a6eded45d4')
+        options = tileOptions(variant='stamen_toner_lite', apikey = 'd668364b-1dda-4588-a218-8df0b36ac707')
       ) %>%
   addProviderTiles(provider = "Stadia.StamenTonerLite") %>%
   addMarkers(
